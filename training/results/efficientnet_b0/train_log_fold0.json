@@ -1,0 +1,61 @@
+{
+  "model": "efficientnet_b0",
+  "fold": "fold0",
+  "epochs": [
+    {
+      "epoch": 1,
+      "loss": 1.5198836869427137,
+      "train_acc": 0.7444196428571429,
+      "seconds": 55.8,
+      "images_per_s": 32.1
+    },
+    {
+      "epoch": 2,
+      "loss": 0.8145355592880931,
+      "train_acc": 0.8962053571428571,
+      "seconds": 54.2,
+      "images_per_s": 33.1
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5705809178096908,
+      "train_acc": 0.9285714285714286,
+      "seconds": 52.0,
+      "images_per_s": 34.4
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4946911670267582,
+      "train_acc": 0.9447544642857143,
+      "seconds": 52.7,
+      "images_per_s": 34.0
+    },
+    {
+      "epoch": 5,
+      "loss": 0.44092079092349323,
+      "train_acc": 0.9737723214285714,
+      "seconds": 53.9,
+      "images_per_s": 33.3
+    },
+    {
+      "epoch": 6,
+      "loss": 0.4117250969367368,
+      "train_acc": 0.9748883928571429,
+      "seconds": 56.8,
+      "images_per_s": 31.6
+    },
+    {
+      "epoch": 7,
+      "loss": 0.4122360444494656,
+      "train_acc": 0.98046875,
+      "seconds": 56.7,
+      "images_per_s": 31.6
+    }
+  ],
+  "train_minutes": 6.4,
+  "heldout_stills": 5177,
+  "heldout_groups": 32,
+  "still_accuracy": 0.785,
+  "group_accuracy": 0.9375,
+  "predict_seconds": 106.2
+}

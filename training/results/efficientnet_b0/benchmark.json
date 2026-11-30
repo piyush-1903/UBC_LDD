@@ -1,0 +1,16 @@
+{
+  "images": 200,
+  "threads": 2,
+  "cpu": "x86_64",
+  "model_load_seconds": 0.08,
+  "seconds_per_image": {
+    "median": 0.0977,
+    "p95": 0.1243,
+    "max": 0.1839
+  },
+  "weights_mb": 15.6,
+  "peak_ram_gb": 1.07,
+  "R11_pass": true,
+  "R12_pass": true,
+  "includes": "read file, validate, standardize, predict, Grad-CAM; first 5 also save the result image"
+}

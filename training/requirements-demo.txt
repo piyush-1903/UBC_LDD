@@ -1,0 +1,11 @@
+# Just what the demo app needs (no dataset, no training). Python 3.10 or newer.
+#   pip install -r training/requirements-demo.txt
+#   python training/demo_app.py
+# Install this on the presentation laptop beforehand; after that the demo runs offline.
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
+numpy
+pandas
+opencv-python
+gradio>=5

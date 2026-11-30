@@ -1,0 +1,1090 @@
+{
+  "model": "efficientnet_b0",
+  "folds": [
+    "fold0",
+    "fold1",
+    "fold2",
+    "fold3",
+    "fold4"
+  ],
+  "stills": 21673,
+  "patient_groups": 159,
+  "groups_per_class": {
+    "healthy": 82,
+    "pneumonia": 55,
+    "covid": 22
+  },
+  "cross_validation": {
+    "per_image": {
+      "metrics": {
+        "healthy.sensitivity": 0.8698209269662921,
+        "healthy.specificity": 0.8069253963622216,
+        "healthy.precision": 0.8331091306541113,
+        "healthy.f1": 0.8510693120329812,
+        "pneumonia.sensitivity": 0.8384011770475723,
+        "pneumonia.specificity": 0.9026427962489344,
+        "pneumonia.precision": 0.6662120031176929,
+        "pneumonia.f1": 0.7424538545059718,
+        "covid.sensitivity": 0.5645655328067064,
+        "covid.specificity": 0.9259857789269554,
+        "covid.precision": 0.7536044760060254,
+        "covid.f1": 0.6455299539170507,
+        "macro_f1": 0.7463510401520012,
+        "accuracy": 0.7765422414986388,
+        "healthy.auc": 0.891004649612736,
+        "pneumonia.auc": 0.9490967341724131,
+        "covid.auc": 0.8455037864052477
+      },
+      "confusion": [
+        [
+          9909.0,
+          621.0,
+          862.0
+        ],
+        [
+          376.0,
+          3419.0,
+          283.0
+        ],
+        [
+          1609.0,
+          1092.0,
+          3502.0
+        ]
+      ],
+      "ci95": {
+        "healthy.sensitivity": [
+          0.7120442197738239,
+          0.9613128269508381
+        ],
+        "healthy.specificity": [
+          0.6848189601298056,
+          0.9035789399686909
+        ],
+        "healthy.precision": [
+          0.6731604398044978,
+          0.9216010830618763
+        ],
+        "healthy.f1": [
+          0.7114360772960706,
+          0.9268397248862142
+        ],
+        "pneumonia.sensitivity": [
+          0.7380457039778783,
+          0.9276621364984754
+        ],
+        "pneumonia.specificity": [
+          0.8338078371214632,
+          0.959167836629806
+        ],
+        "pneumonia.precision": [
+          0.519424801249783,
+          0.8415746308002587
+        ],
+        "pneumonia.f1": [
+          0.6338330714008338,
+          0.8516766181350324
+        ],
+        "covid.sensitivity": [
+          0.24178462993343405,
+          0.8035804777177668
+        ],
+        "covid.specificity": [
+          0.8557987587988526,
+          0.9746068001558059
+        ],
+        "covid.precision": [
+          0.4031372852388742,
+          0.9228358132894541
+        ],
+        "covid.f1": [
+          0.3070099622594709,
+          0.8447903440068817
+        ],
+        "macro_f1": [
+          0.6069148719143109,
+          0.8468942745760766
+        ],
+        "accuracy": [
+          0.6585524736342679,
+          0.8710549883163853
+        ]
+      }
+    },
+    "per_image_balanced": {
+      "metrics": {
+        "healthy.sensitivity": 0.8983458267663796,
+        "healthy.specificity": 0.8223884513069735,
+        "healthy.precision": 0.8434163126914032,
+        "healthy.f1": 0.8700149206009017,
+        "pneumonia.sensitivity": 0.8754190623798184,
+        "pneumonia.specificity": 0.9367243868783082,
+        "pneumonia.precision": 0.879758475932282,
+        "pneumonia.f1": 0.87758340488105,
+        "covid.sensitivity": 0.40813901481964954,
+        "covid.specificity": 0.9419577924509812,
+        "covid.precision": 0.5303374152047035,
+        "covid.f1": 0.46128252823148747,
+        "macro_f1": 0.7362936179044798,
+        "accuracy": 0.8225878273695938,
+        "healthy.auc": 0.9109702670738395,
+        "pneumonia.auc": 0.9518546674357506,
+        "covid.auc": 0.8074292881488897
+      },
+      "confusion": [
+        [
+          73.664,
+          3.015,
+          5.321
+        ],
+        [
+          4.221,
+          48.148,
+          2.631
+        ],
+        [
+          9.455,
+          3.566,
+          8.979
+        ]
+      ],
+      "ci95": {
+        "healthy.sensitivity": [
+          0.8423248119680811,
+          0.9497981384133409
+        ],
+        "healthy.specificity": [
+          0.7629973798933289,
+          0.8771377925837227
+        ],
+        "healthy.precision": [
+          0.8010377203766821,
+          0.8886914847926012
+        ],
+        "healthy.f1": [
+          0.8331505209314982,
+          0.9070010031940038
+        ],
+        "pneumonia.sensitivity": [
+          0.8012340559179215,
+          0.9393770722129253
+        ],
+        "pneumonia.specificity": [
+          0.9038252299446295,
+          0.9659099663738162
+        ],
+        "pneumonia.precision": [
+          0.8245281649054695,
+          0.9316689883183501
+        ],
+        "pneumonia.f1": [
+          0.8272684361696371,
+          0.9186643163730803
+        ],
+        "covid.sensitivity": [
+          0.2556408319789969,
+          0.5626938925740238
+        ],
+        "covid.specificity": [
+          0.9081988482140391,
+          0.9716132187101526
+        ],
+        "covid.precision": [
+          0.36739665226135915,
+          0.7046020193121543
+        ],
+        "covid.f1": [
+          0.3150609985298389,
+          0.5938798001727146
+        ],
+        "macro_f1": [
+          0.6741568183597929,
+          0.7965877259041956
+        ],
+        "accuracy": [
+          0.7791688170509732,
+          0.865398243098255
+        ]
+      }
+    },
+    "per_patient": {
+      "metrics": {
+        "healthy.sensitivity": 0.926829268292683,
+        "healthy.specificity": 0.8311688311688312,
+        "healthy.precision": 0.8539325842696629,
+        "healthy.f1": 0.8888888888888888,
+        "pneumonia.sensitivity": 0.9090909090909091,
+        "pneumonia.specificity": 0.9711538461538461,
+        "pneumonia.precision": 0.9433962264150944,
+        "pneumonia.f1": 0.9259259259259259,
+        "covid.sensitivity": 0.5,
+        "covid.specificity": 0.9562043795620438,
+        "covid.precision": 0.6470588235294118,
+        "covid.f1": 0.5641025641025641,
+        "macro_f1": 0.7929724596391262,
+        "accuracy": 0.8616352201257862,
+        "healthy.auc": 0.9320557491289199,
+        "pneumonia.auc": 0.9597902097902097,
+        "covid.auc": 0.8566688785666888
+      },
+      "confusion": [
+        [
+          76.0,
+          1.0,
+          5.0
+        ],
+        [
+          4.0,
+          50.0,
+          1.0
+        ],
+        [
+          9.0,
+          2.0,
+          11.0
+        ]
+      ],
+      "ci95": {
+        "healthy.sensitivity": [
+          0.8777439024390244,
+          0.975609756097561
+        ],
+        "healthy.specificity": [
+          0.7532467532467533,
+          0.9090909090909091
+        ],
+        "healthy.precision": [
+          0.8,
+          0.9135802469135802
+        ],
+        "healthy.f1": [
+          0.845702380952381,
+          0.930252606255012
+        ],
+        "pneumonia.sensitivity": [
+          0.8363636363636363,
+          0.9640909090909087
+        ],
+        "pneumonia.specificity": [
+          0.9326923076923077,
+          1.0
+        ],
+        "pneumonia.precision": [
+          0.8793103448275862,
+          1.0
+        ],
+        "pneumonia.f1": [
+          0.8761904761904762,
+          0.9719626168224299
+        ],
+        "covid.sensitivity": [
+          0.2727272727272727,
+          0.7272727272727273
+        ],
+        "covid.specificity": [
+          0.9197080291970803,
+          0.9854014598540146
+        ],
+        "covid.precision": [
+          0.45,
+          0.8668749999999998
+        ],
+        "covid.f1": [
+          0.36363636363636365,
+          0.7317073170731707
+        ],
+        "macro_f1": [
+          0.7120600913416295,
+          0.8635467436150399
+        ],
+        "accuracy": [
+          0.8113207547169812,
+          0.9056603773584906
+        ]
+      }
+    }
+  },
+  "tuned_weights": {
+    "per_fold": {
+      "0": [
+        1.0,
+        1.5,
+        3.0
+      ],
+      "1": [
+        1.0,
+        1.0,
+        3.0
+      ],
+      "2": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "3": [
+        1.0,
+        1.5,
+        3.0
+      ],
+      "4": [
+        1.0,
+        1.5,
+        3.0
+      ]
+    },
+    "all_folds": [
+      1.0,
+      1.5,
+      3.0
+    ],
+    "note": "Probabilities multiplied by these class weights (healthy, pneumonia, covid), chosen to maximize balanced accuracy on the other folds."
+  },
+  "cross_validation_tuned": {
+    "per_image": {
+      "metrics": {
+        "healthy.sensitivity": 0.8311095505617978,
+        "healthy.specificity": 0.8635346756152126,
+        "healthy.precision": 0.8709410357832766,
+        "healthy.f1": 0.8505592238242824,
+        "pneumonia.sensitivity": 0.8146150073565473,
+        "pneumonia.specificity": 0.9289570900824098,
+        "pneumonia.precision": 0.726596675415573,
+        "pneumonia.f1": 0.7680924855491329,
+        "covid.sensitivity": 0.683217797839755,
+        "covid.specificity": 0.871234647705236,
+        "covid.precision": 0.6802568218298556,
+        "covid.f1": 0.6817340947478485,
+        "macro_f1": 0.7667952680404214,
+        "accuracy": 0.7856780325750934,
+        "healthy.auc": 0.8875843280639862,
+        "pneumonia.auc": 0.9497267199805555,
+        "covid.auc": 0.8426195240307955
+      },
+      "confusion": [
+        [
+          9468.0,
+          418.0,
+          1506.0
+        ],
+        [
+          270.0,
+          3322.0,
+          486.0
+        ],
+        [
+          1133.0,
+          832.0,
+          4238.0
+        ]
+      ],
+      "ci95": {
+        "healthy.sensitivity": [
+          0.6674544409436606,
+          0.9271022673801254
+        ],
+        "healthy.specificity": [
+          0.7460508317462065,
+          0.9463277342033617
+        ],
+        "healthy.precision": [
+          0.715160196535084,
+          0.9492682938984827
+        ],
+        "healthy.f1": [
+          0.7145154983706047,
+          0.926123683159243
+        ],
+        "pneumonia.sensitivity": [
+          0.6992205584885924,
+          0.9162756639599964
+        ],
+        "pneumonia.specificity": [
+          0.8666121560088731,
+          0.9709442376364549
+        ],
+        "pneumonia.precision": [
+          0.578180483303766,
+          0.8862980454387904
+        ],
+        "pneumonia.f1": [
+          0.6607576892358931,
+          0.8671446899138902
+        ],
+        "covid.sensitivity": [
+          0.36770424909381155,
+          0.8850248655012642
+        ],
+        "covid.specificity": [
+          0.7693111134516387,
+          0.9427811381699367
+        ],
+        "covid.precision": [
+          0.37427864956489365,
+          0.8692979999805502
+        ],
+        "covid.f1": [
+          0.3826273878955621,
+          0.8552617416256735
+        ],
+        "macro_f1": [
+          0.6380793793512285,
+          0.8564322274259318
+        ],
+        "accuracy": [
+          0.6681066894787014,
+          0.8738026441977002
+        ]
+      }
+    },
+    "per_image_balanced": {
+      "metrics": {
+        "healthy.sensitivity": 0.8281409298323587,
+        "healthy.specificity": 0.8818619402360443,
+        "healthy.precision": 0.8818683636024703,
+        "healthy.f1": 0.8541606053573457,
+        "pneumonia.sensitivity": 0.8028466093313928,
+        "pneumonia.specificity": 0.9209165266250144,
+        "pneumonia.precision": 0.842984234697759,
+        "pneumonia.f1": 0.8224259947517756,
+        "covid.sensitivity": 0.5983349091280334,
+        "covid.specificity": 0.8799182452052545,
+        "covid.precision": 0.4444896113156099,
+        "covid.f1": 0.5100640538865293,
+        "macro_f1": 0.7288835513318835,
+        "accuracy": 0.7875942626433757,
+        "healthy.auc": 0.9059820314886539,
+        "pneumonia.auc": 0.945316508659779,
+        "covid.auc": 0.8058929894184756
+      },
+      "confusion": [
+        [
+          67.908,
+          5.107,
+          8.986
+        ],
+        [
+          3.378,
+          44.157,
+          7.465
+        ],
+        [
+          5.718,
+          3.118,
+          13.163
+        ]
+      ],
+      "ci95": {
+        "healthy.sensitivity": [
+          0.7579539625181199,
+          0.895577688196968
+        ],
+        "healthy.specificity": [
+          0.8280384221517124,
+          0.9356570340951899
+        ],
+        "healthy.precision": [
+          0.8347173974549038,
+          0.9292366353239796
+        ],
+        "healthy.f1": [
+          0.8057329288171846,
+          0.8989141428816094
+        ],
+        "pneumonia.sensitivity": [
+          0.7112504357160854,
+          0.8803515262815979
+        ],
+        "pneumonia.specificity": [
+          0.8740678918273884,
+          0.9579904218476692
+        ],
+        "pneumonia.precision": [
+          0.7673635280051491,
+          0.9102601096869479
+        ],
+        "pneumonia.f1": [
+          0.7529808082814254,
+          0.877376439799068
+        ],
+        "covid.sensitivity": [
+          0.43797695096614553,
+          0.7763987717762244
+        ],
+        "covid.specificity": [
+          0.8315024543875005,
+          0.9246532545572513
+        ],
+        "covid.precision": [
+          0.33357133097339475,
+          0.5777685334181034
+        ],
+        "covid.f1": [
+          0.38546810379267016,
+          0.6330273820518209
+        ],
+        "macro_f1": [
+          0.6645893094905954,
+          0.7938096067402656
+        ],
+        "accuracy": [
+          0.7355322097237035,
+          0.8414659289076252
+        ]
+      }
+    },
+    "per_patient": {
+      "metrics": {
+        "healthy.sensitivity": 0.8658536585365854,
+        "healthy.specificity": 0.8961038961038961,
+        "healthy.precision": 0.8987341772151899,
+        "healthy.f1": 0.8819875776397516,
+        "pneumonia.sensitivity": 0.8363636363636363,
+        "pneumonia.specificity": 0.9423076923076923,
+        "pneumonia.precision": 0.8846153846153846,
+        "pneumonia.f1": 0.8598130841121495,
+        "covid.sensitivity": 0.5909090909090909,
+        "covid.specificity": 0.8905109489051095,
+        "covid.precision": 0.4642857142857143,
+        "covid.f1": 0.52,
+        "macro_f1": 0.7539335539173004,
+        "accuracy": 0.8176100628930818,
+        "healthy.auc": 0.9317389927146025,
+        "pneumonia.auc": 0.9541958041958041,
+        "covid.auc": 0.8546781685467817
+      },
+      "confusion": [
+        [
+          71.0,
+          3.0,
+          8.0
+        ],
+        [
+          2.0,
+          46.0,
+          7.0
+        ],
+        [
+          6.0,
+          3.0,
+          13.0
+        ]
+      ],
+      "ci95": {
+        "healthy.sensitivity": [
+          0.7926829268292683,
+          0.9390243902439024
+        ],
+        "healthy.specificity": [
+          0.8311688311688312,
+          0.9483766233766231
+        ],
+        "healthy.precision": [
+          0.8433734939759037,
+          0.9501785714285712
+        ],
+        "healthy.f1": [
+          0.8311688311688312,
+          0.9308176100628931
+        ],
+        "pneumonia.sensitivity": [
+          0.7450000000000001,
+          0.9272727272727272
+        ],
+        "pneumonia.specificity": [
+          0.8942307692307693,
+          0.9807692307692307
+        ],
+        "pneumonia.precision": [
+          0.8076754385964913,
+          0.96
+        ],
+        "pneumonia.f1": [
+          0.7878079864061173,
+          0.9259259259259259
+        ],
+        "covid.sensitivity": [
+          0.36363636363636365,
+          0.8181818181818182
+        ],
+        "covid.specificity": [
+          0.8321167883211679,
+          0.9416058394160584
+        ],
+        "covid.precision": [
+          0.3235294117647059,
+          0.6363636363636364
+        ],
+        "covid.f1": [
+          0.3673299319727891,
+          0.68
+        ],
+        "macro_f1": [
+          0.6798294341076005,
+          0.8310294905529347
+        ],
+        "accuracy": [
+          0.7610062893081762,
+          0.8743710691823898
+        ]
+      }
+    }
+  },
+  "by_dataset": {
+    "born_pocus": {
+      "groups": 109,
+      "classes": [
+        "healthy",
+        "pneumonia",
+        "covid"
+      ],
+      "per_image_balanced": {
+        "healthy.sensitivity": 0.821950869150997,
+        "healthy.specificity": 0.867157292073997,
+        "healthy.precision": 0.7886120121640937,
+        "healthy.f1": 0.8049363813624106,
+        "pneumonia.sensitivity": 0.8801933037278733,
+        "pneumonia.specificity": 0.8877736832009484,
+        "pneumonia.precision": 0.8773763881054738,
+        "pneumonia.f1": 0.8787825885343175,
+        "covid.sensitivity": 0.448975236286109,
+        "covid.specificity": 0.9256327463024966,
+        "covid.precision": 0.5094841762393123,
+        "covid.f1": 0.4773196974681738,
+        "macro_f1": 0.7203462224549674,
+        "accuracy": 0.7949875340331929,
+        "healthy.auc": 0.8830034263191098,
+        "pneumonia.auc": 0.9258423873510759,
+        "covid.auc": 0.836984301017839
+      },
+      "per_patient": {
+        "healthy.sensitivity": 0.8780487804878049,
+        "healthy.specificity": 0.8676470588235294,
+        "healthy.precision": 0.8,
+        "healthy.f1": 0.8372093023255814,
+        "pneumonia.sensitivity": 0.9038461538461539,
+        "pneumonia.specificity": 0.9473684210526315,
+        "pneumonia.precision": 0.94,
+        "pneumonia.f1": 0.9215686274509803,
+        "covid.sensitivity": 0.5625,
+        "covid.specificity": 0.946236559139785,
+        "covid.precision": 0.6428571428571429,
+        "covid.f1": 0.6,
+        "macro_f1": 0.7862593099255206,
+        "accuracy": 0.8440366972477065,
+        "healthy.auc": 0.9017216642754663,
+        "pneumonia.auc": 0.9365721997300945,
+        "covid.auc": 0.866263440860215
+      }
+    },
+    "covidx_us": {
+      "groups": 6,
+      "classes": [
+        "healthy",
+        "pneumonia",
+        "covid"
+      ],
+      "per_image_balanced": {
+        "healthy.sensitivity": 0.979253112033195,
+        "healthy.specificity": 0.4759884324664848,
+        "healthy.precision": 0.2720668277117332,
+        "healthy.f1": 0.42582600860979153,
+        "pneumonia.sensitivity": 0.7926655456801983,
+        "pneumonia.specificity": 0.9993514915693904,
+        "pneumonia.precision": 0.9991825325326721,
+        "pneumonia.f1": 0.8840231234045969,
+        "covid.sensitivity": 0.0,
+        "covid.specificity": 0.9948132780082988,
+        "covid.precision": 0.0,
+        "covid.f1": 0.0,
+        "macro_f1": 0.43661637733812947,
+        "accuracy": 0.5595416248456316,
+        "healthy.auc": 0.6712491748732875,
+        "pneumonia.auc": 0.9970045442843141,
+        "covid.auc": 0.1684132564425328
+      },
+      "per_patient": {
+        "healthy.sensitivity": 1.0,
+        "healthy.specificity": 0.6,
+        "healthy.precision": 0.3333333333333333,
+        "healthy.f1": 0.5,
+        "pneumonia.sensitivity": 1.0,
+        "pneumonia.specificity": 1.0,
+        "pneumonia.precision": 1.0,
+        "pneumonia.f1": 1.0,
+        "covid.sensitivity": 0.0,
+        "covid.specificity": 1.0,
+        "covid.precision": NaN,
+        "covid.f1": 0.0,
+        "macro_f1": 0.5,
+        "accuracy": 0.6666666666666666,
+        "healthy.auc": 0.6,
+        "pneumonia.auc": 1.0,
+        "covid.auc": 0.125
+      }
+    },
+    "katumba": {
+      "groups": 44,
+      "classes": [
+        "healthy",
+        "covid"
+      ],
+      "per_image_balanced": {
+        "healthy.sensitivity": 0.9746279761904763,
+        "healthy.specificity": 0.49431818181818166,
+        "healthy.precision": 0.9506746280473723,
+        "healthy.f1": 0.9625022962208382,
+        "covid.sensitivity": 0.4488636363636364,
+        "covid.specificity": 0.9746279761904763,
+        "covid.precision": 0.6388755174737654,
+        "covid.f1": 0.5272734496047039,
+        "macro_f1": 0.744887872912771,
+        "accuracy": 0.9268312180243999,
+        "healthy.auc": 0.8420412423750487,
+        "covid.auc": 0.8025118146531502
+      },
+      "per_patient": {
+        "healthy.sensitivity": 0.975,
+        "healthy.specificity": 0.5,
+        "healthy.precision": 0.9512195121951219,
+        "healthy.f1": 0.9629629629629629,
+        "covid.sensitivity": 0.5,
+        "covid.specificity": 0.975,
+        "covid.precision": 0.6666666666666666,
+        "covid.f1": 0.5714285714285714,
+        "macro_f1": 0.7671957671957672,
+        "accuracy": 0.9318181818181818,
+        "healthy.auc": 0.9625,
+        "covid.auc": 0.94375
+      }
+    }
+  },
+  "external": {
+    "external_katumba": {
+      "dataset": "katumba",
+      "groups": 44,
+      "classes": [
+        "healthy",
+        "covid"
+      ],
+      "external": {
+        "per_image": {
+          "metrics": {
+            "healthy.sensitivity": 0.861878453038674,
+            "healthy.specificity": 0.6976744186046512,
+            "healthy.precision": 0.96,
+            "healthy.f1": 0.9082969432314411,
+            "covid.sensitivity": 0.4418604651162791,
+            "covid.specificity": 0.8839779005524862,
+            "covid.precision": 0.3114754098360656,
+            "covid.f1": 0.36538461538461536,
+            "macro_f1": 0.6368407793080282,
+            "accuracy": 0.817283950617284,
+            "healthy.auc": 0.8390723371450598,
+            "covid.auc": 0.7011435179236798
+          },
+          "confusion": [
+            [
+              312.0,
+              8.0,
+              42.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              13.0,
+              11.0,
+              19.0
+            ]
+          ],
+          "ci95": {
+            "healthy.sensitivity": [
+              0.8148148148148148,
+              0.9069226286285175
+            ],
+            "healthy.specificity": [
+              0.42857142857142855,
+              0.8076923076923077
+            ],
+            "healthy.precision": [
+              0.9337349397590361,
+              0.9818744767589997
+            ],
+            "healthy.f1": [
+              0.8782553958982812,
+              0.9352532529232678
+            ],
+            "pneumonia.sensitivity": [
+              NaN,
+              NaN
+            ],
+            "pneumonia.specificity": [
+              0.9035468845874938,
+              0.9910212760320067
+            ],
+            "pneumonia.precision": [
+              0.0,
+              0.0
+            ],
+            "pneumonia.f1": [
+              NaN,
+              NaN
+            ],
+            "covid.sensitivity": [
+              0.2916666666666667,
+              0.6428571428571429
+            ],
+            "covid.specificity": [
+              0.8419503701539061,
+              0.9214199607513317
+            ],
+            "covid.precision": [
+              0.11764705882352941,
+              0.4687959558823529
+            ],
+            "covid.f1": [
+              0.17643382352941178,
+              0.5
+            ],
+            "macro_f1": [
+              0.5414636197251789,
+              0.7041371244789633
+            ],
+            "accuracy": [
+              0.7567433104746538,
+              0.8734061876922037
+            ]
+          }
+        },
+        "per_image_balanced": {
+          "metrics": {
+            "healthy.sensitivity": 0.8182145285270286,
+            "healthy.specificity": 0.5420454545454554,
+            "healthy.precision": 0.9469966141101721,
+            "healthy.f1": 0.8779078824227649,
+            "covid.sensitivity": 0.4170454545454546,
+            "covid.specificity": 0.8348399864024862,
+            "covid.precision": 0.2016031438427797,
+            "covid.f1": 0.27181076617890143,
+            "macro_f1": 0.5748593243008331,
+            "accuracy": 0.781744612710522,
+            "healthy.auc": 0.7477331255523721,
+            "covid.auc": 0.6536742228862262
+          },
+          "confusion": [
+            [
+              32.729,
+              0.665,
+              6.606
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.832,
+              0.5,
+              1.668
+            ]
+          ],
+          "ci95": {
+            "healthy.sensitivity": [
+              0.7321329677267178,
+              0.8900573263542013
+            ],
+            "healthy.specificity": [
+              0.1875,
+              0.7840909090909086
+            ],
+            "healthy.precision": [
+              0.9088200529979051,
+              0.9753575167983551
+            ],
+            "healthy.f1": [
+              0.825698465275109,
+              0.9222603356594237
+            ],
+            "pneumonia.sensitivity": [
+              NaN,
+              NaN
+            ],
+            "pneumonia.specificity": [
+              0.9497003517316018,
+              0.9937874625374625
+            ],
+            "pneumonia.precision": [
+              0.0,
+              0.0
+            ],
+            "pneumonia.f1": [
+              NaN,
+              NaN
+            ],
+            "covid.sensitivity": [
+              0.15,
+              0.675
+            ],
+            "covid.specificity": [
+              0.7492304154179155,
+              0.9057131965256966
+            ],
+            "covid.precision": [
+              0.06871546273771552,
+              0.35109309227371843
+            ],
+            "covid.f1": [
+              0.0952617714389587,
+              0.4503890639936233
+            ],
+            "macro_f1": [
+              0.4706809217971432,
+              0.683417157144826
+            ],
+            "accuracy": [
+              0.7038465401391538,
+              0.8513982773854932
+            ]
+          }
+        },
+        "per_patient": {
+          "metrics": {
+            "healthy.sensitivity": 0.9,
+            "healthy.specificity": 0.75,
+            "healthy.precision": 0.972972972972973,
+            "healthy.f1": 0.935064935064935,
+            "covid.sensitivity": 0.5,
+            "covid.specificity": 0.9,
+            "covid.precision": 0.3333333333333333,
+            "covid.f1": 0.4,
+            "macro_f1": 0.6675324675324675,
+            "accuracy": 0.8636363636363636,
+            "healthy.auc": 0.88125,
+            "covid.auc": 0.8375000000000001
+          },
+          "confusion": [
+            [
+              36.0,
+              0.0,
+              4.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              2.0
+            ]
+          ],
+          "ci95": {
+            "healthy.sensitivity": [
+              0.8,
+              0.975
+            ],
+            "healthy.specificity": [
+              0.25,
+              1.0
+            ],
+            "healthy.precision": [
+              0.9230769230769231,
+              1.0
+            ],
+            "healthy.f1": [
+              0.8732394366197183,
+              0.9873417721518988
+            ],
+            "pneumonia.sensitivity": [
+              NaN,
+              NaN
+            ],
+            "pneumonia.specificity": [
+              0.9318181818181818,
+              1.0
+            ],
+            "pneumonia.precision": [
+              0.0,
+              0.0
+            ],
+            "pneumonia.f1": [
+              NaN,
+              NaN
+            ],
+            "covid.sensitivity": [
+              0.0,
+              1.0
+            ],
+            "covid.specificity": [
+              0.8,
+              0.975
+            ],
+            "covid.precision": [
+              0.0,
+              0.75
+            ],
+            "covid.f1": [
+              0.0,
+              0.75
+            ],
+            "macro_f1": [
+              0.4567627754336615,
+              0.8686708860759493
+            ],
+            "accuracy": [
+              0.7727272727272727,
+              0.9545454545454546
+            ]
+          }
+        }
+      },
+      "internal_same_classes": {
+        "per_image": {
+          "healthy.sensitivity": 0.8660018132366274,
+          "healthy.specificity": 0.7422077922077922,
+          "healthy.precision": 0.8574506283662477,
+          "healthy.f1": 0.8617050067658999,
+          "covid.sensitivity": 0.5655844155844156,
+          "covid.specificity": 0.9223028105167724,
+          "covid.precision": 0.802580050679567,
+          "covid.f1": 0.6635558518236359,
+          "macro_f1": 0.7626304292947679,
+          "accuracy": 0.758347876672484,
+          "healthy.auc": 0.8645019486406613,
+          "covid.auc": 0.8445112208734149
+        },
+        "per_image_balanced": {
+          "healthy.sensitivity": 0.8256961606481923,
+          "healthy.specificity": 0.5870732477416971,
+          "healthy.precision": 0.8235017189945208,
+          "healthy.f1": 0.8245974798467135,
+          "covid.sensitivity": 0.39908909892098576,
+          "covid.specificity": 0.8974849916973584,
+          "covid.precision": 0.6252465307731074,
+          "covid.f1": 0.48720178686790583,
+          "macro_f1": 0.6558996333573097,
+          "accuracy": 0.6977140421300305,
+          "healthy.auc": 0.7722984911589538,
+          "covid.auc": 0.7786186306836217
+        },
+        "per_patient": {
+          "healthy.sensitivity": 0.8809523809523809,
+          "healthy.specificity": 0.6111111111111112,
+          "healthy.precision": 0.8409090909090909,
+          "healthy.f1": 0.8604651162790697,
+          "covid.sensitivity": 0.5,
+          "covid.specificity": 0.9047619047619048,
+          "covid.precision": 0.6923076923076923,
+          "covid.f1": 0.5806451612903226,
+          "macro_f1": 0.7205551387846962,
+          "accuracy": 0.7666666666666667,
+          "healthy.auc": 0.7989417989417988,
+          "covid.auc": 0.8015873015873016
+        }
+      }
+    }
+  }
+}

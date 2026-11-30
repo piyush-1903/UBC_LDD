@@ -1,0 +1,12 @@
+file,class,dataset,group_id,source_image,fold,fold0_model_prediction,p_true_class
+01_healthy_katumba.png,healthy,katumba,katumba_923298650b75ece12201fead624f88e643b61e07ce63d4a546d0d28685c588c8,data/clean/images/katumba_923298650b75ece12201fead624f88e643b61e07ce63d4a546d0d28685c588c8_00010.png,0,healthy,0.989
+02_healthy_born_pocus.png,healthy,born_pocus,born_0029,data/clean/images/born_0029_00173.png,0,healthy,0.979
+03_healthy_born_pocus.png,healthy,born_pocus,born_0081,data/clean/images/born_0081_00075.png,0,healthy,0.987
+04_pneumonia_born_pocus.png,pneumonia,born_pocus,born_0065,data/clean/images/born_0065_00031.png,0,pneumonia,0.992
+05_pneumonia_born_pocus.png,pneumonia,born_pocus,born_0041,data/clean/images/born_0041_00064.png,0,pneumonia,0.972
+06_pneumonia_covidx_us.png,pneumonia,covidx_us,covidx_us_core_170,data/clean/images/covidx_us_core_170_00148.png,0,pneumonia,0.854
+07_covid_katumba.png,covid,katumba,katumba_4d3bd5f0f61eea90c14dd8014f738aaefc50698f67ca23e22db3ed491028fccb,data/clean/images/katumba_4d3bd5f0f61eea90c14dd8014f738aaefc50698f67ca23e22db3ed491028fccb_00008.png,0,covid,0.943
+08_covid_born_pocus.png,covid,born_pocus,born_0084,data/clean/images/born_0084_00014.png,0,covid,0.632
+09_covid_born_pocus.png,covid,born_pocus,born_0106,data/clean/images/born_0106_00249.png,0,covid,0.74
+10_covid_born_pocus.png,covid,born_pocus,born_0088,data/clean/images/born_0088_00058.png,0,healthy,0.011
+11_blank_image.png,,,,,,rejected: image is blank,
