@@ -1,0 +1,13 @@
+{
+  "classes": [
+    "healthy",
+    "pneumonia",
+    "covid"
+  ],
+  "weights": [
+    1.0,
+    1.5,
+    3.0
+  ],
+  "note": "Tuned on all cross-validation predictions. Use with infer.py --class-weights."
+}

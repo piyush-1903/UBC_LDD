@@ -1,0 +1,13 @@
+# Python 3.10 or newer.
+# On Windows and macOS, `pip install torch torchvision` gets the CPU build.
+# On Linux, use the smaller CPU-only build instead:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
+numpy
+pandas
+opencv-python
+scikit-learn
+matplotlib
+psutil

@@ -1,0 +1,11 @@
+{
+  "images": 159,
+  "peak_in_scan_share": 0.767,
+  "mean_map_share_in_scan": 0.66,
+  "peak_in_scan_by_class": {
+    "covid": 0.773,
+    "healthy": 0.695,
+    "pneumonia": 0.873
+  },
+  "note": "Proxy for E4: inside the scan area, not verified to be inside the lung."
+}
