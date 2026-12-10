@@ -1,6 +1,6 @@
 # Dataset Preprocessing
 
-These scripts prepare lung ultrasound stills and frames from Born POCUS, COVIDx-US, and Katumba for the capstone’s three-class classifier. The shared dataset uses `healthy`, `pneumonia`, and `covid` labels.
+These scripts prepare lung ultrasound stills and frames from Born POCUS, COVIDx-US, Katumba, and OpenPOCUS for the capstone’s three-class classifier. The shared dataset uses `healthy`, `pneumonia`, and `covid` labels.
 
 | Script | What it does | Why we use it |
 |---|---|---|
@@ -17,7 +17,11 @@ These scripts prepare lung ultrasound stills and frames from Born POCUS, COVIDx-
 | [`resolve_katumba_duplicate.py`](resolve_katumba_duplicate.py) | Excludes the three exact duplicate copies from one Katumba COVID group in a resolved manifest. | Keeps the duplicated case under a single provisional group. |
 | [`review_katumba_overlap.py`](review_katumba_overlap.py) | Filters out pairs involving excluded stills and records the disposition of each remaining pair. | Clears cross-source perceptual similarities and identifies within-Katumba pairs for visual review. |
 | [`publish_katumba.py`](publish_katumba.py) | Builds the reviewed Katumba subset for the capped baseline and applies the positive rapid-test filter. | Preserves the label decision and archives previously published COVID stills placed on hold. |
-| [`expand_dataset_frames.py`](expand_dataset_frames.py) | Decodes eligible media across all three sources and removes exact duplicates after normalization. | Builds the current export without a fixed frame cap. |
+| [`expand_dataset_frames.py`](expand_dataset_frames.py) | Decodes eligible media across the three baseline sources and removes exact duplicates after normalization. | Builds the three-source baseline without a fixed frame cap. |
+| [`stage_openpocus.py`](stage_openpocus.py) | Joins workbook status with source frames and writes audits and previews. | Establishes case labels and checks exact pixel overlap. |
+| [`review_openpocus.py`](review_openpocus.py) | Screens previews for image quality and possible duplicates. | Prioritizes overlap review. |
+| [`reconcile_openpocus.py`](reconcile_openpocus.py) | Applies group links and frame holds. | Produces the export queue while preserving provenance. |
+| [`export_openpocus.py`](export_openpocus.py) | Verifies and exports PNGs and publishes the matching manifest with `--publish`. | Synchronizes installed images with the training manifest. |
 
 ## Born POCUS pipeline
 
@@ -89,7 +93,7 @@ Uses the resolved manifest to remove audit pairs involving excluded stills. Writ
 
 Checks the resolved staging manifest and overlap report for the reviewed baseline. It publishes 117 healthy stills from 40 groups and 11 COVID stills from four groups whose workbook symptom history explicitly reports a positive rapid diagnostic test. It moves 59 previously published COVID stills from 20 held groups out of the clean image directory and into `data/intermediate/katumba/label_hold/images/` when those files are present. The manifest retains the original workbook conclusion and source split. Test-to-scan timing remains under review.
 
-## Expanded export pipeline
+## Three-source baseline expansion
 
 ### `expand_dataset_frames.py`
 
@@ -108,13 +112,13 @@ COVIDx-US clip `174_core_covid` contributes the previously approved frames at ze
 
 Katumba contributes 362 healthy images and 43 COVID images. The published build skipped 20 exact normalized duplicates, all within patient groups.
 
-## Rebuild the combined export
+## Rebuild the three-source baseline
 
 Run from the repository root with pandas, NumPy, OpenCV, and Pillow installed and the original metadata and media in `data/raw/`.
 
-### Expand an existing combined export
+### Expand the reviewed three-source export
 
-If the current clean manifest includes all three sources and the candidate inventories are present, run the expansion directly.
+Run this against a clean manifest containing only Born POCUS, COVIDx-US, and Katumba. Use a separate baseline checkout if OpenPOCUS is already active.
 
 ```powershell
 python .\data_support\expand_dataset_frames.py
@@ -161,6 +165,41 @@ python .\data_support\publish_katumba.py
 The reviewed seed export contains 412 stills across 159 provisional patient groups. Run the expansion command above to publish the full frame export.
 
 Run the overlap audit again when the source inventory changes. Keep raw media and working files locally under `data/raw/` and `data/intermediate/`. The combined export lives in `data/clean/images/` and `data/clean/manifests/normalization_manifest.csv`.
+
+## OpenPOCUS pipeline
+
+Place `Database for Github copy.xlsx` and the case folders under `data/raw/openPOCUS/`. The staging script reads loose JPEGs and members of per-case ZIPs. Start with the three-source baseline active and run from the repository root:
+
+```powershell
+python .\data_support\stage_openpocus.py
+python .\data_support\review_openpocus.py
+python .\data_support\reconcile_openpocus.py
+python .\data_support\export_openpocus.py
+```
+
+| Step | Output under `data/intermediate/openpocus/` | Review |
+|---|---|---|
+| Stage | `frame_audit.csv`, `zone_reconciliation.csv`, `previews/` | Check workbook case status, case ID, zone, and exact pixel overlap. The run produced 137,770 candidates and 1,000 previews. |
+| Review | `qc/preview_quality.csv`, `qc/possible_duplicates.csv`, `qc/baseline_unchecked.csv` | Inspect possible matches and confirm recording overlap against sampled sequences. |
+| Reconcile | `reconciled/candidate_queue.csv`, `reconciled/reconciled_frame_audit.csv` | Link 67/81, 147/163, and 169/177 for splitting. This run retained 135,612 frames in 104 groups. |
+| Export | `combined_export/images/` and `combined_export/manifests/normalization_manifest.csv` | Verify case and filename agreement, pixel hashes, and paths. The combined manifest has 157,285 rows. |
+
+The case workbook establishes COVID status. COVID-negative records need a clinical diagnosis key before assignment to healthy or pneumonia. Perceptual comparisons cover the zone previews. Exported OpenPOCUS rows retain `needs_frame_review`.
+
+Publish the validated default export:
+
+```powershell
+python .\data_support\export_openpocus.py --publish
+```
+
+For an export at a custom location, pass `--out PATH --publish`. The exporter installs PNGs under `data/clean/images/openpocus/`, verifies that every manifest path resolves, and atomically replaces `data/clean/manifests/normalization_manifest.csv`. The success message is `Training manifest updated`. A rerun using the same build reports that the active manifest already matches.
+
+After updating the active manifest, regenerate group folds and rebuild the cache:
+
+```powershell
+python .\training\make_splits.py
+python .\training\prepare_cache.py
+```
 
 ## Important Notes for Training Models
 

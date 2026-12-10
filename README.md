@@ -10,22 +10,16 @@ We built a preprocessing pipeline that combines lung ultrasound recordings from 
 
 The expanded export includes one candidate per eligible still image and every decodable frame from eligible videos and animated GIFs within the applicable scan range. We remove exact duplicates after normalization and designate one default still per patient group. We apply crops and overlay masks where needed, then export the stills as **512 × 512 grayscale PNGs** with aspect ratio preserved. A shared manifest records each still’s class, source, patient group, and preprocessing details.
 
-The combined dataset has the following structure: 
+| Class | Born POCUS images | COVIDx-US images | Katumba images | OpenPOCUS images | Total images | Provisional groups |
+|---|---:|---:|---:|---:|---:|---:|
+| Healthy | 10,789 | 241 | 362 | 0 | 11,392 | 82 |
+| Pneumonia | 3,600 | 478 | 0 | 0 | 4,078 | 55 |
+| COVID-19 | 5,644 | 516 | 43 | 135,612 | 141,815 | 126 |
+| **Total** | **20,033** | **1,235** | **405** | **135,612** | **157,285** | **263** |
 
-| Class | Born POCUS patient groups | COVIDx-US patient groups | Katumba patient groups | Total patient groups | Born POCUS stills | COVIDx-US stills | Katumba stills | Total stills |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Healthy | 41 | 1 | 40 | 82 | 10,789 | 241 | 362 | 11,392 |
-| Pneumonia | 52 | 3 | 0 | 55 | 3,600 | 478 | 0 | 4,078 |
-| COVID-19 | 16 | 2 | 4 | 22 | 5,644 | 516 | 43 | 6,203 |
-| **Total** | **109** | **6** | **44** | **159** | **20,033** | **1,235** | **405** | **21,673** |
+Born POCUS, COVIDx-US, Katumba, and OpenPOCUS contribute 109, 6, 44, and 104 provisional groups, respectively. COVID-19 represents 90.2% of images and 47.9% of groups. Count groups separately from images and split using `group_id`.
 
-Patient groups are provisional and are based on the available source patient or case identifiers. Image counts include frames from the same recording. Split and report cohort sizes by `group_id`. The expanded build skipped 20 exact duplicates, all within patient groups, with zero exact matches across groups or labels.
-
-It draws from the following datasets.
-
-- Born POCUS
-- COVIDx-US
-- [Katumba lung ultrasound dataset, version 2](https://data.mendeley.com/datasets/hb3p34ytvx/2)
+Sources: [Born POCUS](https://github.com/jannisborn/covid19_ultrasound), [COVIDx-US](https://github.com/nrc-cnrc/COVID-US), [Katumba v2](https://data.mendeley.com/datasets/hb3p34ytvx/2), and [OpenPOCUS](https://github.com/kumarandre/OpenPOCUS).
 
 ### Born POCUS Dataset Summaries
 
@@ -91,6 +85,26 @@ During the initial audit, staging skipped 10 exact duplicates within patient gro
 
 We pooled Katumba’s original train, validation, and test sets by patient group. The manifest retains the original split for provenance. Generate project splits using `group_id` so all stills from each group stay together.
 
+### OpenPOCUS Dataset Summary
+
+OpenPOCUS contributed 135,612 COVID-19 frames from 981 clips across 104 provisional groups. The median was 120 frames per clip, with a range of 17–874. The exporter retained every frame in the reconciled queue.
+
+The source workbook establishes case-level COVID status. Retained frames inherit the positive case label after verification of the source ID and zone. COVID-negative records remain unassigned pending a clinical diagnosis key.
+
+| OpenPOCUS frame disposition | Count |
+|---|---:|
+| Exported candidates | 135,612 |
+| Exact within-group duplicates skipped | 1,314 |
+| Held for missing filename case ID | 1,807 |
+| Held for unverified scan zone | 421 |
+| Held for overlapping recording sequences | 2,137 |
+| Held for flagged preview quality | 21 |
+| **Total audited** | **141,312** |
+
+Quality and perceptual overlap screening covered 1,000 previews. Sequence checks linked source ID pairs 67/81, 147/163, and 169/177 for splitting. Reconciliation holds overlapping secondary zones and keeps eligible footage from other zones. OpenPOCUS rows retain `needs_frame_review`.
+
+Source attribution and reuse terms are documented in the [OpenPOCUS study](https://doi.org/10.24908/pocusj.v11i01.19439) and the [archive used for this build](https://academictorrents.com/details/63ad0470f43e022cc73407be9c760449d947cb97), which lists CC BY-NC-SA 4.0.
+
 ## Harmonized Image Standard
 
 We use a common output standard for lung ultrasound stills from all source datasets. This lets us add new recordings without changing how the training pipeline loads images, reads labels, or groups patient views.
@@ -117,38 +131,31 @@ The pipeline applies the following techniques as needed for each source dataset:
 - **Convert to grayscale.** Standardize the output to single-channel, 8-bit PNGs.
 - **Upscale or downscale.** Resize proportionally to fit a **512 × 512** canvas. Larger images are downscaled, and smaller images are upscaled when needed.
 - **Pad to a common size.** Center the resized image on a black canvas to fill the remaining space while preserving the scan’s aspect ratio.
-- **Remove exact duplicates.** Compare final normalized pixels after cropping, masking, and resizing. Record skipped frames in `data/clean/manifests/exact_duplicates.csv` and mark one retained still per group as the default.
+- **Remove exact duplicates.** Compare final normalized pixels after cropping, masking, and resizing. Record baseline skips in `data/clean/manifests/exact_duplicates.csv` and OpenPOCUS decisions in its staging audit and mark one retained still per group as the default.
 - **Export images and record provenance.** Save the PNGs in `data/clean/images/` and the shared manifest at `data/clean/manifests/normalization_manifest.csv`. The manifest records the source, label, patient group, frame index where applicable, and crop or mask details.
 
-Run the expanded build from the repository root after preparing the source inputs and approved shortlist. The preview uses `data/intermediate/expanded_export/`. Publication builds a fresh export and archives the previous `data/clean/` under `data/intermediate/`.
-
-```powershell
-python .\data_support\expand_dataset_frames.py
-python .\data_support\expand_dataset_frames.py --publish
-```
-
-The expansion reads the current clean manifest for the COVIDx-US shortlist and checks the retained Katumba COVID groups. It also uses the Born POCUS candidate manifest, Katumba intake manifest, raw media, and Katumba workbook.
+The three-source baseline uses `expand_dataset_frames.py`. OpenPOCUS uses a separate staging, review, reconciliation, and export workflow. Publication installs the PNGs under `data/clean/images/openpocus/` and switches the active training manifest after checking installed paths. Regenerate group folds and the image cache after publication.
 
 See the [data support README](data_support/README.md) for what each script does, why each step is used, and the order in which to run them.
 
 
 ### Normalization manifest
 
-[`data/clean/manifests/normalization_manifest.csv`](data/clean/manifests/normalization_manifest.csv) contains one row per exported still from Born POCUS, COVIDx-US, or Katumba. Load images using `normalized_path` relative to the repository root. Keep all rows sharing a `group_id` in the same train, validation, or test split. Some provenance fields are populated only where the source provides them.
+[`data/clean/manifests/normalization_manifest.csv`](data/clean/manifests/normalization_manifest.csv) contains one row per exported still from Born POCUS, COVIDx-US, Katumba, or OpenPOCUS. Load images using `normalized_path` relative to the repository root. Keep all rows sharing a `group_id` in the same train, validation, or test split. Some provenance fields are populated only where the source provides them.
 
 | Column | Meaning |
 |---|---|
 | `group_id` | Provisional patient group ID. All stills assigned to the same group share this ID. |
 | `group_scope` | Basis of the grouping. `source_patient` uses source patient or case information. `clip_only`, if present in a draft export, groups frames by clip. |
 | `class` | Harmonized label. Values are `healthy`, `pneumonia`, or `covid`. |
-| `dataset` | Source dataset. Values are `born_pocus`, `covidx_us`, and `katumba`. |
+| `dataset` | Source dataset. Values are `born_pocus`, `covidx_us`, `katumba`, and `openpocus`. |
 | `still_number` | One-based still or frame number within the group. |
 | `is_default` | `True` for the designated still to use in a one-image-per-group baseline. |
 | `source_id` | Identifier or name of the contributing source, depending on the dataset. |
 | `source_patient_id` | Original patient identifier, where recorded. |
-| `clip_id` | COVIDx-US clip identifier, where recorded. |
+| `clip_id` | Source clip or scan-zone recording identifier, where recorded. |
 | `source_url` | Upstream media URL, where recorded. |
-| `source_path` | Path to the original media relative to the source dataset’s raw folder. |
+| `source_path` | Original media or archive path. OpenPOCUS uses repository-relative paths. |
 | `frame_index` | Zero-based frame index for a still extracted from a video or animated GIF. Blank for an original still. |
 | `origin` | How the still was obtained. Values are `original_still` or `video_frame`. |
 | `additional_frame_from_same_clip` | `True` if an earlier selected still in the same group came from the same clip. |
@@ -161,7 +168,12 @@ See the [data support README](data_support/README.md) for what each script does,
 | `output_width`, `output_height` | Final canvas dimensions, including padding. Both are currently 512 pixels. |
 | `overlay_mask_polygons` | JSON-encoded polygon coordinates in output-image pixels. Populated where an overlay mask was applied. |
 | `status` | Stage or selection status. `review` is carried forward from still extraction, and `approved` identifies selected COVIDx-US and Katumba export rows. |
-| `normalization_qc` | Review state. `review_crop` flags a configured crop for review, `needs_crop_review` flags a full-frame export for review, `needs_frame_review` flags newly extracted COVIDx-US frames, and `approved` records prior frame approval. |
+| `normalization_qc` | Review state. `review_crop` flags a configured crop for review, `needs_crop_review` flags a full-frame export for review, `needs_frame_review` flags newly extracted COVIDx-US and OpenPOCUS frames, and `approved` records prior frame approval. |
 | `original_label` | Original source label before harmonization, where recorded. For Katumba this is the workbook conclusion. |
 | `source_split` | Original Katumba split for provenance. Generate project splits using `group_id`. |
 | `reuse_evidence` | Optional reference documenting reuse terms, where recorded. |
+| `archive_member` | Frame path inside the OpenPOCUS archive. |
+| `workbook_ai_id` | OpenPOCUS workbook case ID. |
+| `source_group_id` | OpenPOCUS group ID before overlap reconciliation. |
+| `zone`, `zone_finding_code` | OpenPOCUS scan zone and source finding code. |
+| `sha256_normalized_pixels` | SHA-256 of the normalized OpenPOCUS grayscale pixel bytes. |

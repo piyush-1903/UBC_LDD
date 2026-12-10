@@ -16,6 +16,7 @@ from mask_covidx_overlays import MASKS, MASK_REFERENCE_SIZE
 from normalize_stills import SIZE, fit_to_canvas
 
 
+
 VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mpeg", ".mpg", ".m4v", ".webm", ".wmv"}
 RESTRICTED_CLIP = "174_core_covid"
 DUPLICATE_KATUMBA_GROUP = (
